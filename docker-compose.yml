@@ -1,0 +1,36 @@
+# =============================================================================
+# Form Filler Automation - Docker Compose for VPS Deployment
+# =============================================================================
+version: '3.8'
+
+services:
+  form-filler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: form-filler-app
+    restart: "no"
+    
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    
+    # Resource limits for VPS
+    mem_limit: 2g
+    mem_reservation: 512m
+    cpus: 1.5
+    
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    
+    # Stop settings
+    stop_grace_period: 30s
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "print('healthy')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
